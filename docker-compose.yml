@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0.36
+    container_name: dataops_mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --init-connect=SET NAMES utf8mb4
+      - --character-set-client-handshake=FALSE
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: dataops
+    ports:
+      - "3307:3306"
+    volumes:
+      - dataops_mysql_data:/var/lib/mysql
+
+volumes:
+  dataops_mysql_data:
