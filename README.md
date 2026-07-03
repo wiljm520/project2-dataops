@@ -118,26 +118,47 @@ curl -X POST http://localhost:8001/api/v1/datasources/1/sync-schema
 ## 项目结构
 
 project2_dataops/
+
 ├── app/
+
 │   ├── main.py               # FastAPI 应用入口
+
 │   ├── models/
+
 │   │   ├── orm.py             # SQLAlchemy 模型
+
 │   │   └── schemas.py         # Pydantic 模式
+
 │   ├── routers/
+
 │   │   ├── datasources.py     # 数据源路由
+
 │   │   ├── agent.py           # DataAgent 路由
+
 │   │   └── pipelines.py       # Pipeline 路由
+
 │   ├── services/
+
 │   │   ├── schema_extractor.py # 表结构提取
+
 │   │   ├── text2sql.py        # NL2SQL 引擎
+
 │   │   ├── pipeline_executor.py # Pipeline 执行引擎
+
 │   │   ├── node_executors.py  # 节点执行器
+
 │   │   └── scheduler.py       # 定时调度器
+
 │   └── db/
+
 │       ├── session.py         # 数据库会话
+
 │       └── crud.py            # CRUD 操作
+
 ├── docker-compose.yml         # MySQL 容器配置
+
 ├── requirements.txt
+
 └── README.md
 
 ## 截图
